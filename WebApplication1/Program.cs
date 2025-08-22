@@ -40,6 +40,7 @@ app.UseAuthorization();//啟用權限管制(Authenticate(先身分驗證)-->Authorize)
 //定義routing規則
 app.MapControllerRoute(
     name: "default",
+    //預設路由規則
     pattern: "{controller=Home}/{action=Index}/{id?}");
 app.MapRazorPages();
 
