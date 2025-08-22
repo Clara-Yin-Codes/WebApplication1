@@ -7,7 +7,7 @@ namespace CostomerWebSite.Controllers
 	public class HomeController : Controller
 	{
 		private readonly ILogger<HomeController> _logger;
-
+	
 		public HomeController(ILogger<HomeController> logger)
 		{
 			_logger = logger;
@@ -22,6 +22,14 @@ namespace CostomerWebSite.Controllers
 		{
 			return View();
 		}
+
+		public IActionResult Customers()
+		{
+			//return View(_context.Customers);
+			//return View(contest.Customers); //¦^¶ÇIEnumerable
+			return View();
+		}
+
 
 		[ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
 		public IActionResult Error()
