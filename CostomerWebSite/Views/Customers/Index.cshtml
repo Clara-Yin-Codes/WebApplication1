@@ -13,6 +13,7 @@
     <thead>
         <tr>
             <th>
+                @* @為HTMLhelper，DisplayNameFor負責秀來為名稱 *@
                 @Html.DisplayNameFor(model => model.CompanyName)
             </th>
             <th>
@@ -50,7 +51,7 @@
         <tr>
             <td>
                 @Html.DisplayFor(modelItem => item.CompanyName)
-            </td>
+            </td> 
             <td>
                 @Html.DisplayFor(modelItem => item.ContactName)
             </td>

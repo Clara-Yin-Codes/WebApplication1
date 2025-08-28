@@ -9,6 +9,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FuenPlatform", "FuenPlatfor
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CostomerWebSite", "CostomerWebSite\CostomerWebSite.csproj", "{F03D3D03-2259-48B6-B9BF-61F90A23BE4F}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CategoryProducts", "CategoryProducts\CategoryProducts.csproj", "{1D63A082-222F-40BE-82EA-3D35C2A174B5}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -27,6 +29,10 @@ Global
 		{F03D3D03-2259-48B6-B9BF-61F90A23BE4F}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{F03D3D03-2259-48B6-B9BF-61F90A23BE4F}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{F03D3D03-2259-48B6-B9BF-61F90A23BE4F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1D63A082-222F-40BE-82EA-3D35C2A174B5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1D63A082-222F-40BE-82EA-3D35C2A174B5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1D63A082-222F-40BE-82EA-3D35C2A174B5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1D63A082-222F-40BE-82EA-3D35C2A174B5}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

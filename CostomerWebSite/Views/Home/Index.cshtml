@@ -1,8 +1,25 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+	ViewData["Title"] = "Home Page";
 }
 
 <div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+	<h1 class="display-4">
+		Welcome：@TempData["Message"]</h1>
+	@* 圖片可指定紀錄版本，現在瀏覽器都會自動更新不一定需要 *@
+	<img src="~/images/短毛貓.webp" asp-append-version="true" />
+	<p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+	<div class="container" style="width:40%">
+		<h3 class="mb-3 text-center">請選擇</h3>
+		<div class-floating mb-3>
+			<select class="form-select" asp-items="@ViewBag.CustomerCountry"></select>
+			<label class="form-label">國家</label>
+		</div>
+	</div>
 </div>
+
+@section Scripts
+{
+	<script>
+		@Html.Raw(@ViewBag.Script);
+	</script>
+}

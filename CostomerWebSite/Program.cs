@@ -10,6 +10,17 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 	options.UseSqlServer(connectionString));
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
+builder.Services.AddSession(options =>
+{
+	options.Cookie.Name = ".CustomerWebSite.Session";
+	options.IdleTimeout = TimeSpan.FromMinutes(5);
+	options.Cookie.IsEssential = true;
+	options.Cookie.HttpOnly = true;//防止JavaScript存取Cookie(跟安全有關)
+	options.Cookie.SecurePolicy = CookieSecurePolicy.Always;//強制使用HTTPS
+});
+
+builder.Services.AddDistributedMemoryCache();//快取記憶體新增cache
+
 builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true)
 	.AddEntityFrameworkStores<ApplicationDbContext>();
 builder.Services.AddControllersWithViews();
@@ -38,6 +49,7 @@ app.UseAuthorization();
 app.MapControllerRoute(
 	name: "default",
 	pattern: "{controller=Home}/{action=Index}/{id?}");
+app.UseSession();
 app.MapRazorPages();
 
 app.Run();

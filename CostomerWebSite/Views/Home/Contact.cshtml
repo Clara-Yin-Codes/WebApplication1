@@ -1,0 +1,40 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@* 定model型態 *@
+@model ContactViewModel
+<form asp-Controller="Home" asp-action="Contact">
+	<div class="container">
+		<h3 class="mb3 text-center">輸入聯絡資訊</h3>
+		<div asp-validation-summary="All" class="mb-3 text-danger"></div>
+		@* form-floating讓文字浮動到input內 *@
+		<div class="form-floating mb-3">
+			<input asp-for="Name" type="text" class="form-control" placeholder="" />
+			@* DisplayNameFor秀欄位名稱，方便做多語系 *@
+			<label asp-for="Name" class="form-label">@Html.DisplayNameFor(m => m.Name)</label>
+			<span asp-validation-for="Name" class="text-danger"></span>
+		</div>
+		<div class="form-floating mb-3">
+			<input asp-for="Email" type="text" class="form-control" placeholder="" />
+			<label asp-for="Email" class="form-label">@Html.DisplayNameFor(m => m.Email)</label>
+			<span asp-validation-for="Email" class="text-danger"></span>
+		</div>
+		<div class="form-floating mb-3">
+			<input asp-for="Phone" type="text" class="form-control" placeholder="" />
+			<label asp-for="Phone" class="form-label">@Html.DisplayNameFor(m => m.Phone)</label>
+			<span asp-validation-for="Phone" class="text-danger"></span>
+		</div>
+		<div class="form-floating mb-3">
+			<button type="submit" class="btn btn-primary">提交</button>
+		</div>
+	</div>
+</form>
+@* 用戶端驗證 *@
+@section Scripts {
+	@{
+		await Html.RenderPartialAsync("_ValidationScriptsPartial");
+	}
+}
+
